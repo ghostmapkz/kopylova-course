@@ -47,9 +47,9 @@ kopylova-course/
 │       └── courses.ts
 └── README.md
 
-
+```bash
 ## Installation & Setup
-
+```
 Clone the repository:
 
 ```bash
