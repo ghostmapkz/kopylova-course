@@ -52,7 +52,7 @@ kopylova-course/
 ```
 Clone the repository:
 
-```bash
+```
 git clone https://github.com/ghostmapkz/kopylova-course.git
 cd kopylova-course
 ```
