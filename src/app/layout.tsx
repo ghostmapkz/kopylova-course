@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Kopylova Course — Online Course Catalogue",
+  title: "Kopylova Course - Online Course Catalogue",
   description:
     "Student course catalogue for web design, frontend development, UI/UX and AI workflows.",
 };
