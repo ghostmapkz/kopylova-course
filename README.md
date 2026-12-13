@@ -49,16 +49,16 @@ kopylova-course/
 Installation & Setup
 Clone the repository and install dependencies:
 
-Bash
-git clone https://github.com/ghostmapkz/kopylova-course.git
+
+git clone https://github.com/ghostmapkz/kopylova-course
 cd kopylova-course
 npm install
 Run the development server:
 
-Bash
+
 npm run dev
 Open http://localhost:3000 in your browser. To create and test a production build locally:
 
-Bash
+
 npm run build
 npm run start
