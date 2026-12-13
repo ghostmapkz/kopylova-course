@@ -50,9 +50,6 @@ kopylova-course/
 ```
 ## Installation & Setup
 ```
-Clone the repository:
-
-```
 git clone https://github.com/ghostmapkz/kopylova-course.git
 cd kopylova-course
 ```
