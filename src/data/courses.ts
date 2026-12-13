@@ -28,6 +28,16 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface BenefitSlide {
+  id: number;
+  tag: string;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  tone: "mint" | "sand" | "sky" | "peach";
+}
+
 export const CATEGORIES: ("All" | CourseCategory)[] = [
   "All",
   "Web Design",
@@ -52,17 +62,17 @@ export const COURSES: Course[] = [
     duration: "6 weeks",
     lessonsCount: 24,
     modulesCount: 6,
-    formatLabel: "Self-paced demo",
+    formatLabel: "Online & self-paced",
     hasPractice: true,
     hasCertificate: true,
     priceKzt: 45000,
     cardTone: "mint",
-    image: "/card-design.svg",
-    shortDescription: "Layouts, readable contrast, typography scales and page blocks.",
+    image: "/1.png",
+    shortDescription: "12-column grids, spacing rules, type scales and landing page blocks.",
     fullDescription:
-      "Sample curriculum covering visual hierarchy, grid alignment, spacing scales and light or dark interface screens for a student portfolio.",
-    skills: ["Layouts", "Contrast", "Typography", "Spacing"],
-    badge: "Sample track",
+      "Build clean layouts from scratch: set up baseline spacing, pair headings with body fonts, balance visual weight and design real landing sections.",
+    skills: ["12-Col Grids", "Type Scale", "Visual Balance", "Landing Blocks"],
+    badge: "Foundations",
   },
   {
     id: 2,
@@ -72,17 +82,17 @@ export const COURSES: Course[] = [
     duration: "8 weeks",
     lessonsCount: 32,
     modulesCount: 8,
-    formatLabel: "Self-paced demo",
+    formatLabel: "Online & self-paced",
     hasPractice: true,
     hasCertificate: true,
     priceKzt: 68000,
     cardTone: "sand",
-    image: "/card-code.svg",
-    shortDescription: "App Router, typed components, React state and Vercel deploys.",
+    image: "/2.png",
+    shortDescription: "App Router pages, typed components, live filtering and Vercel deploys.",
     fullDescription:
-      "Sample track focused on component structure, TypeScript interfaces, interactive state, filtering logic and deploying builds to Vercel.",
-    skills: ["Next.js", "TypeScript", "React State", "Vercel"],
-    badge: "Core demo",
+      "Structure multi-section Next.js apps with TypeScript types, manage state cleanly across components, wire up search and filters, and ship builds to Vercel.",
+    skills: ["Next.js", "TypeScript", "React State", "Vercel Deploy"],
+    badge: "Hands-on",
   },
   {
     id: 3,
@@ -92,16 +102,16 @@ export const COURSES: Course[] = [
     duration: "5 weeks",
     lessonsCount: 20,
     modulesCount: 5,
-    formatLabel: "Self-paced demo",
+    formatLabel: "Online & self-paced",
     hasPractice: true,
     hasCertificate: true,
     priceKzt: 42000,
     cardTone: "sky",
-    image: "/card-ux.svg",
-    shortDescription: "Auto Layout, component variants, tokens and clickable prototypes.",
+    image: "/3.png",
+    shortDescription: "Auto Layout frames, component variants, spacing tokens and flows.",
     fullDescription:
-      "Sample UI track on building reusable frames, variants, spacing tokens and interactive flows in Figma.",
-    skills: ["Figma", "Auto Layout", "Variants", "Prototypes"],
+      "Create tidy Figma files using Auto Layout, nested components, variants and interactive prototypes that translate directly into frontend markup.",
+    skills: ["Figma", "Auto Layout", "Variants", "Prototyping"],
     badge: "Beginner",
   },
   {
@@ -112,17 +122,17 @@ export const COURSES: Course[] = [
     duration: "4 weeks",
     lessonsCount: 16,
     modulesCount: 4,
-    formatLabel: "Self-paced demo",
+    formatLabel: "Online & self-paced",
     hasPractice: true,
     hasCertificate: false,
     priceKzt: 35000,
     cardTone: "mint",
-    image: "/card-code.svg",
-    shortDescription: "Flexbox, CSS Grid, breakpoints and focus outlines across screens.",
+    image: "/2.png",
+    shortDescription: "Flexbox rows, CSS Grid cards, mobile breakpoints and focus states.",
     fullDescription:
-      "Sample track on box model behavior, Flexbox, CSS Grid and responsive breakpoints from 360 px mobile views to desktop.",
-    skills: ["Tailwind CSS", "Flexbox", "CSS Grid", "360px–1280px"],
-    badge: "Fast track",
+      "Master responsive layout mechanics across 360 px phones, 768 px tablets and wide desktops using Flexbox, CSS Grid and Tailwind utilities.",
+    skills: ["Tailwind CSS", "Flexbox", "CSS Grid", "Responsive"],
+    badge: "Quick start",
   },
   {
     id: 5,
@@ -132,17 +142,17 @@ export const COURSES: Course[] = [
     duration: "6 weeks",
     lessonsCount: 22,
     modulesCount: 6,
-    formatLabel: "Self-paced demo",
+    formatLabel: "Online & self-paced",
     hasPractice: true,
     hasCertificate: true,
     priceKzt: 59000,
     cardTone: "sand",
-    image: "/card-ai.svg",
-    shortDescription: "AI prompts, starter templates, clean edits and Git workflows.",
+    image: "/4.png",
+    shortDescription: "Prompting for UI blocks, fixing bugs fast and keeping clean Git history.",
     fullDescription:
-      "Sample track showing how students pair AI assistance with manual code review, layout checks and clean Git commits.",
-    skills: ["AI Prompts", "MVP", "Git", "Code Review"],
-    badge: "Sample track",
+      "Use AI tools as a fast pair programmer without losing control of your codebase: write clear prompts, review generated code and push clean commits.",
+    skills: ["Prompting", "Fast MVP", "Git Workflow", "Debugging"],
+    badge: "Practical",
   },
   {
     id: 6,
@@ -152,17 +162,17 @@ export const COURSES: Course[] = [
     duration: "5 weeks",
     lessonsCount: 18,
     modulesCount: 5,
-    formatLabel: "Self-paced demo",
+    formatLabel: "Online & self-paced",
     hasPractice: true,
     hasCertificate: true,
     priceKzt: 49000,
     cardTone: "sky",
-    image: "/card-ux.svg",
-    shortDescription: "Form labels, keyboard tabbing, visible focus and contrast checks.",
+    image: "/3.png",
+    shortDescription: "Keyboard navigation, semantic tags, focus rings and readable contrast.",
     fullDescription:
-      "Sample track on keyboard navigation, semantic controls, ARIA attributes, focus rings and readable contrast ratios.",
-    skills: ["Accessibility", "Focus Rings", "Forms", "UX Audit"],
-    badge: "Sample track",
+      "Make interfaces comfortable for everyone: connect form labels, keep focus rings visible on Tab, add ARIA states and verify text contrast.",
+    skills: ["Keyboard UX", "Semantic HTML", "Focus Rings", "Contrast"],
+    badge: "Essential",
   },
   {
     id: 7,
@@ -172,17 +182,17 @@ export const COURSES: Course[] = [
     duration: "7 weeks",
     lessonsCount: 26,
     modulesCount: 7,
-    formatLabel: "Self-paced demo",
+    formatLabel: "Online & self-paced",
     hasPractice: true,
     hasCertificate: true,
     priceKzt: 64000,
     cardTone: "sand",
-    image: "/card-design.svg",
-    shortDescription: "Editorial grids, headline scale, color tokens and visual identity.",
+    image: "/1.png",
+    shortDescription: "Magazine rhythm, expressive headlines, color palettes and visual voice.",
     fullDescription:
-      "Sample track on structured visual systems, balanced card grids, color tokens and consistent surface styling.",
-    skills: ["Editorial Style", "Color Tokens", "Cards", "Hierarchy"],
-    badge: "Sample track",
+      "Develop a recognizable visual identity with editorial pacing, distinct color roles, card proportions and consistent surface treatments.",
+    skills: ["Visual Voice", "Editorial Grid", "Color System", "Cards"],
+    badge: "Creative",
   },
   {
     id: 8,
@@ -192,16 +202,16 @@ export const COURSES: Course[] = [
     duration: "6 weeks",
     lessonsCount: 24,
     modulesCount: 6,
-    formatLabel: "Self-paced demo",
+    formatLabel: "Online & self-paced",
     hasPractice: true,
     hasCertificate: true,
     priceKzt: 55000,
     cardTone: "mint",
-    image: "/card-design.svg",
-    shortDescription: "Search bar, category pills, level filter, saved list and modals.",
+    image: "/1.png",
+    shortDescription: "Search inputs, multi-filters, saved lists, empty states and modals.",
     fullDescription:
-      "Sample track demonstrating multi-criteria filtering, empty states, saved lists and modal dialogs in a course catalogue.",
-    skills: ["Search & Filter", "Saved List", "Modal UI", "Cards"],
+      "Design and build a full catalogue experience with instant search, combined filters, helpful empty states, saved items and modal dialogs.",
+    skills: ["Search UI", "Multi-Filter", "Saved List", "Modals"],
     badge: "Catalogue",
   },
   {
@@ -212,17 +222,17 @@ export const COURSES: Course[] = [
     duration: "8 weeks",
     lessonsCount: 30,
     modulesCount: 8,
-    formatLabel: "Self-paced demo",
+    formatLabel: "Online & self-paced",
     hasPractice: true,
     hasCertificate: true,
     priceKzt: 75000,
     cardTone: "sky",
-    image: "/card-code.svg",
-    shortDescription: "Component split, typed props, predictable state and clean markup.",
+    image: "/2.png",
+    shortDescription: "Component boundaries, clean state updates, localStorage and refactoring.",
     fullDescription:
-      "Sample track focused on keeping React components modular, avoiding duplicated logic and maintaining readable TypeScript types.",
-    skills: ["React", "Typed Props", "State Logic", "Clean Code"],
-    badge: "Sample track",
+      "Keep growing interfaces tidy: split large views into focused components, persist user choices in localStorage and refactor without breaking behavior.",
+    skills: ["State Design", "localStorage", "Refactoring", "Clean Code"],
+    badge: "In-depth",
   },
   {
     id: 10,
@@ -232,43 +242,86 @@ export const COURSES: Course[] = [
     duration: "4 weeks",
     lessonsCount: 15,
     modulesCount: 4,
-    formatLabel: "Self-paced demo",
+    formatLabel: "Online & self-paced",
     hasPractice: false,
     hasCertificate: false,
     priceKzt: 32000,
     cardTone: "mint",
-    image: "/card-ai.svg",
-    shortDescription: "Landing sections, visual builders and fast demo publishing.",
+    image: "/4.png",
+    shortDescription: "One-page sites, visual builders, clear CTAs and fast publishing.",
     fullDescription:
-      "Sample starter track for organizing landing page blocks, clear calls to action and basic page metadata.",
-    skills: ["No-Code", "Landing Pages", "Publishing", "Basics"],
+      "Launch clean pages for personal projects, portfolios or small ideas using visual builders, structured sections and straightforward publishing steps.",
+    skills: ["No-Code", "Landing Pages", "CTA Structure", "Publishing"],
     badge: "Starter",
+  },
+];
+
+export const BENEFIT_SLIDES: BenefitSlide[] = [
+  {
+    id: 1,
+    tag: "01 · Practice",
+    title: "Practical learning",
+    description:
+      "Every track centers on real screen layouts, interactive states and hands-on building rather than dry theory.",
+    image: "/2.png",
+    alt: "Illustration for practical learning",
+    tone: "mint",
+  },
+  {
+    id: 2,
+    tag: "02 · Pace",
+    title: "Flexible learning paths",
+    description:
+      "Pick any starting point by category or level, mix design and frontend topics, and move at your own speed.",
+    image: "/3.png",
+    alt: "Illustration for flexible learning paths",
+    tone: "sand",
+  },
+  {
+    id: 3,
+    tag: "03 · Portfolio",
+    title: "Portfolio-oriented projects",
+    description:
+      "Finish with concrete pieces you can show — responsive grids, interactive catalogues, UI kits and clean code.",
+    image: "/1.png",
+    alt: "Illustration for portfolio projects",
+    tone: "sky",
+  },
+  {
+    id: 4,
+    tag: "04 · First steps",
+    title: "Beginner-friendly programs",
+    description:
+      "Clear explanations of basics without assuming you already know every shortcut or framework detail.",
+    image: "/4.png",
+    alt: "Illustration for beginner-friendly programs",
+    tone: "peach",
   },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 1,
-    question: "Is this a live learning platform or a course catalogue demo?",
+    question: "Can I start with zero background in web design or frontend?",
     answer:
-      "This is a demonstration course catalogue created as a student web design project. Course durations, prices in KZT, module counts and sample flags represent illustrative catalogue data.",
+      "Yes. Beginner courses walk through core layout blocks, spacing, color contrast and simple components step by step.",
   },
   {
     id: 2,
-    question: "How do I save courses and keep them after reloading?",
+    question: "How do saved courses work when I close or reload the page?",
     answer:
-      "Click the heart button on any course card or inside the details modal. Saved course IDs are stored in browser localStorage.",
+      "Click the heart button on any course card or inside the course window — your saved list stays in the browser via localStorage.",
   },
   {
     id: 3,
-    question: "Can I combine search, category and difficulty filters?",
+    question: "Can I use search, category and level filters at the same time?",
     answer:
-      "Yes. Search by keyword or skill works together with category pills and the level selector, and you can clear everything with Reset.",
+      "Yes, all filters work together live. You can clear just the search box or hit Reset to see all 10 courses again.",
   },
   {
     id: 4,
-    question: "Does the request form inside a course modal send real emails?",
+    question: "What happens when I submit the syllabus request form?",
     answer:
-      "No. Submitting the form runs a local client-side demo state and shows a confirmation status message without sending data to an external server.",
+      "It records your name, email and chosen course right on the page so you can test the flow and submit another request anytime.",
   },
 ];
