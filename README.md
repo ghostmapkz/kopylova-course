@@ -46,6 +46,8 @@ kopylova-course/
 │   └── data/
 │       └── courses.ts
 └── README.md
+
+
 ## Installation & Setup
 
 Clone the repository:
