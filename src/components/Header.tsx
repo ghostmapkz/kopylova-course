@@ -10,37 +10,32 @@ export default function Header({ favoritesCount }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinks = [
-    { href: "#about", label: "About" },
     { href: "#catalog", label: "Courses" },
     { href: "#favorites", label: "Saved", badge: favoritesCount },
+    { href: "#about", label: "About" },
     { href: "#benefits", label: "Benefits" },
     { href: "#faq", label: "FAQ" },
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-(--color-border) bg-white/95 backdrop-blur">
-      <div className="page-container flex items-center justify-between gap-3 py-3.5">
+    <header className="sticky top-0 z-40 border-b border-(--color-border) bg-(--color-bg-page)/95 backdrop-blur">
+      <div className="page-container flex items-center justify-between gap-3 py-4">
         <a
           href="#top"
-          className="flex items-center gap-2.5 text-base sm:text-lg font-bold tracking-tight text-(--color-text-main) transition-colors hover:text-(--color-primary) active:scale-[0.99]"
+          className="text-lg sm:text-xl font-extrabold tracking-tight text-(--color-text-main) transition-colors hover:text-(--color-primary)"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-(--color-secondary) text-xs font-bold text-white"
-          >
-            KC
-          </span>
-          <span className="truncate">
-            Kopylova <span className="text-(--color-primary)">Course</span>
-          </span>
+          Kopylova Course
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-sm font-medium text-(--color-text-muted)">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-6 text-sm font-medium text-(--color-text-muted)"
+        >
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="inline-flex items-center gap-1.5 rounded-lg py-1 transition-colors hover:text-(--color-text-main)"
+              className="inline-flex items-center gap-1.5 rounded-lg py-1 transition-colors hover:text-(--color-primary)"
             >
               <span>{link.label}</span>
               {typeof link.badge === "number" && (
@@ -85,7 +80,7 @@ export default function Header({ favoritesCount }: HeaderProps) {
                 <a
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors hover:bg-(--color-bg-subtle)"
+                  className="flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors hover:bg-(--color-bg-subtle) hover:text-(--color-primary)"
                 >
                   <span>{link.label}</span>
                   {typeof link.badge === "number" && (
