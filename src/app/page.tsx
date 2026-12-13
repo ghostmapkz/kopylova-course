@@ -1,24 +1,55 @@
 "use client";
 
 import { useState, useEffect, useMemo, useRef } from "react";
-import { COURSES, CATEGORIES, FAQ_ITEMS } from "@/data/courses";
-import type {
-  Course,
-  CourseCategory,
-  CourseLevel,
-  AudienceMode,
-} from "@/data/courses";
+import { COURSES, FAQ_ITEMS, Course, CourseCategory, CourseLevel } from "@/data/courses";
 import Header from "@/components/Header";
 import FilterBar from "@/components/FilterBar";
 import CourseCard from "@/components/CourseCard";
 import CourseModal from "@/components/CourseModal";
+import BenefitsSwipe from "@/components/BenefitsSwipe";
 import FaqAccordion from "@/components/FaqAccordion";
 
 const STORAGE_KEY = "kopylova_course_saved_ids_v1";
 const DEFAULT_SAVED_IDS: number[] = [];
 
+function DoodleStar({ className = "h-7 w-7 text-[#1b1d21]" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 48 48"
+      fill="none"
+      className={className}
+    >
+      <path
+        d="M24 4L27.5 18.5L43 16L30.5 25.5L38 40L24 30.5L10 40L17.5 25.5L5 16L20.5 18.5L24 4Z"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function DoodleSpark({ className = "h-5 w-5 text-[#d95d24]" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 32 32"
+      fill="none"
+      className={className}
+    >
+      <path
+        d="M16 3V29M3 16H29M7.5 7.5L24.5 24.5M24.5 7.5L7.5 24.5"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export default function HomePage() {
-  const [audience, setAudience] = useState<AudienceMode>("Students");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<"All" | CourseCategory>("All");
   const [selectedLevel, setSelectedLevel] = useState<"All" | CourseLevel>("All");
@@ -26,7 +57,7 @@ export default function HomePage() {
   const [storageReady, setStorageReady] = useState(false);
   const [activeCourse, setActiveCourse] = useState<Course | null>(null);
 
-  const modalTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const modalTriggerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     try {
@@ -53,7 +84,7 @@ export default function HomePage() {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(favoriteIds));
     } catch {
-      // Ignore storage quota or privacy mode errors
+      // Ignore storage errors
     }
   }, [favoriteIds, storageReady]);
 
@@ -88,7 +119,7 @@ export default function HomePage() {
     setSelectedLevel("All");
   };
 
-  const handleOpenCourse = (course: Course, triggerEl: HTMLButtonElement | null) => {
+  const handleOpenCourse = (course: Course, triggerEl: HTMLElement | null) => {
     modalTriggerRef.current = triggerEl;
     setActiveCourse(course);
   };
@@ -98,215 +129,66 @@ export default function HomePage() {
       <Header favoritesCount={favoriteIds.length} />
 
       <main className="flex-1">
-        <section className="border-b border-(--color-border) bg-white py-10 sm:py-16">
-          <div className="page-container">
-            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 mb-10">
-              <div className="lg:col-span-7">
-                <p className="inline-flex items-center rounded-full bg-(--color-accent-soft) px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-(--color-primary) mb-4">
-                  Course Catalogue · Demo Edition
-                </p>
-                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-(--color-text-main) leading-[1.12] mb-4">
-                  Build practical web &amp; UI skills step by step
+        <section className="relative overflow-hidden border-b border-(--color-border) bg-dot-paper py-10 sm:py-16">
+          <div className="page-container relative">
+            <DoodleStar className="hidden sm:block doodle-float absolute -top-4 left-2 h-6 w-6 text-(--color-primary)" />
+
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-(--color-text-main) leading-[1.14] mb-4">
+                  Kopylova Course —{" "}
+                  <span className="marker-underline">web &amp; UI tracks</span> that make sense
                 </h1>
-                <p className="text-base sm:text-lg text-(--color-text-muted) max-w-2xl mb-6">
-                  Browse sample courses in web design, React and TypeScript, UI/UX prototyping and AI
-                  workflows. Filter tracks, save favorites and inspect syllabus details.
+                <p className="text-base sm:text-lg text-(--color-text-muted) max-w-xl mb-7">
+                  Practical courses on layouts, React and TypeScript, Figma UI and everyday
+                  workflow tools — no fluff, straight to building real screens.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 mb-6">
+                <div className="flex flex-wrap items-center gap-3">
                   <a
                     href="#catalog"
-                    className="inline-flex items-center justify-center rounded-xl bg-(--color-primary) px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-(--color-primary-hover) active:scale-[0.98]"
+                    className="inline-flex items-center gap-2 justify-center rounded-xl bg-(--color-primary) px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-(--color-primary-hover) active:scale-[0.98]"
                   >
-                    Browse 10 courses
+                    <span>Browse 10 courses</span>
+                    <span aria-hidden="true">✦</span>
                   </a>
                   <a
                     href="#about"
-                    className="inline-flex items-center justify-center rounded-xl border border-(--color-border) bg-white px-5 py-3 text-sm font-semibold text-(--color-text-main) transition-colors hover:bg-(--color-bg-page)"
+                    className="inline-flex items-center justify-center rounded-xl border border-(--color-border) bg-white px-5 py-3 text-sm font-semibold text-(--color-text-main) transition-colors hover:bg-(--color-bg-subtle)"
                   >
-                    How it works
+                    About the project
                   </a>
                 </div>
-
-                <div className="mb-4">
-                  <label htmlFor="hero-quick-search" className="sr-only">
-                    Quick search courses
-                  </label>
-                  <input
-                    id="hero-quick-search"
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Quick search: Next.js, Figma, grids..."
-                    className="w-full rounded-xl border border-(--color-border) bg-(--color-bg-page) px-4 py-2.5 text-sm text-(--color-text-main) placeholder:text-(--color-text-muted) transition-colors focus:bg-white"
-                  />
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap gap-2">
-                    {CATEGORIES.slice(1).map((category) => (
-                      <a
-                        key={category}
-                        href="#catalog"
-                        onClick={() => setSelectedCategory(category)}
-                        className={`rounded-full px-3 py-1.5 text-xs font-semibold border transition-colors ${
-                          selectedCategory === category
-                            ? "border-(--color-primary) bg-(--color-accent-soft) text-(--color-primary)"
-                            : "border-(--color-border) bg-white text-(--color-text-muted) hover:border-slate-300 hover:text-(--color-text-main)"
-                        }`}
-                      >
-                        {category}
-                      </a>
-                    ))}
-                  </div>
-
-                  <div
-                    role="group"
-                    aria-label="Audience note view"
-                    className="inline-flex items-center gap-1 rounded-full border border-(--color-border) bg-(--color-bg-page) p-1"
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={audience === "Students"}
-                      onClick={() => setAudience("Students")}
-                      className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-all active:scale-[0.98] ${
-                        audience === "Students"
-                          ? "bg-(--color-secondary) text-white"
-                          : "text-(--color-text-muted) hover:text-(--color-text-main)"
-                      }`}
-                    >
-                      Students view
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={audience === "Teams"}
-                      onClick={() => setAudience("Teams")}
-                      className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-all active:scale-[0.98] ${
-                        audience === "Teams"
-                          ? "bg-(--color-secondary) text-white"
-                          : "text-(--color-text-muted) hover:text-(--color-text-main)"
-                      }`}
-                    >
-                      Teams view
-                    </button>
-                  </div>
-                </div>
               </div>
 
-              <div className="lg:col-span-5">
-                <div className="rounded-3xl border border-(--color-border) bg-(--color-tone-sky) p-4 sm:p-6">
-                  <img
-                    src="/hero-art.svg"
-                    alt="Course card layout preview showing syllabus blocks and action button"
-                    className="w-full rounded-2xl"
-                  />
-                </div>
+              <div className="lg:col-span-6 relative flex justify-center">
+                <DoodleStar className="doodle-float absolute top-2 left-4 sm:left-10 h-9 w-9 text-[#1b1d21]" />
+                <DoodleSpark className="doodle-float-delayed absolute top-8 right-6 sm:right-12 h-6 w-6 text-(--color-primary)" />
+                <DoodleStar className="doodle-float-delayed absolute bottom-6 left-2 sm:left-8 h-11 w-11 text-[#1b1d21]" />
+                <DoodleSpark className="doodle-float absolute bottom-10 right-4 sm:right-10 h-5 w-5 text-[#1b1d21]" />
+
+                <img
+                  src="/hero-dog.png"
+                  alt="Golden retriever in glasses sitting at a desk with a monitor showing Paint sketches and a plush toy"
+                  className="relative z-10 max-h-[400px] w-auto object-contain"
+                />
               </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-              <div className="rounded-3xl bg-(--color-tone-mint) p-6">
-                <span className="inline-block rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-(--color-text-main) mb-3">
-                  Design &amp; Grids
-                </span>
-                <h2 className="text-lg font-bold text-(--color-text-main) mb-1.5">
-                  Visual &amp; Layout Tracks
-                </h2>
-                <p className="text-sm text-slate-700">
-                  {audience === "Students"
-                    ? "Sample tracks on spacing, typography scales and responsive grids for early portfolio pieces."
-                    : "Sample tracks on consistent card grids, tokens and clean interface hierarchy."}
-                </p>
-              </div>
-
-              <div className="rounded-3xl bg-(--color-tone-sand) p-6">
-                <span className="inline-block rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-(--color-text-main) mb-3">
-                  Frontend &amp; State
-                </span>
-                <h2 className="text-lg font-bold text-(--color-text-main) mb-1.5">
-                  React &amp; TypeScript
-                </h2>
-                <p className="text-sm text-slate-700">
-                  {audience === "Students"
-                    ? "Sample tracks focused on components, filtering, saved items and modal interactions."
-                    : "Sample tracks focused on modular UI components, typed props and predictable state."}
-                </p>
-              </div>
-
-              <div className="rounded-3xl bg-(--color-tone-sky) p-6">
-                <span className="inline-block rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-(--color-text-main) mb-3">
-                  UI/UX &amp; AI Tools
-                </span>
-                <h2 className="text-lg font-bold text-(--color-text-main) mb-1.5">
-                  Prototypes &amp; Workflows
-                </h2>
-                <p className="text-sm text-slate-700">
-                  {audience === "Students"
-                    ? "Sample tracks on Figma flows, accessibility basics and structured study routines."
-                    : "Sample tracks on fast prototyping, usability checks and clear team handoffs."}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="about" className="section-block border-b border-(--color-border) bg-(--color-bg-page)">
-          <div className="page-container">
-            <div className="max-w-2xl mb-8">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-(--color-text-main) mb-2">
-                About Kopylova Course
-              </h2>
-              <p className="text-sm sm:text-base text-(--color-text-muted)">
-                A demo course catalogue built for a web design course to organize sample learning
-                tracks in one clear interface.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-              <article className="surface-card rounded-3xl p-6">
-                <h3 className="text-lg font-bold text-(--color-text-main) mb-2">
-                  What is Kopylova Course?
-                </h3>
-                <p className="text-sm leading-relaxed text-(--color-text-muted)">
-                  An interactive demo catalogue presenting 10 sample courses across web design,
-                  frontend, UI/UX and AI workflows with illustrative durations and KZT prices.
-                </p>
-              </article>
-
-              <article className="surface-card rounded-3xl p-6">
-                <h3 className="text-lg font-bold text-(--color-text-main) mb-2">
-                  Who are our courses for?
-                </h3>
-                <p className="text-sm leading-relaxed text-(--color-text-muted)">
-                  Designed around beginners building foundational web and UI skills, as well as
-                  intermediate learners exploring React, TypeScript and interface structure.
-                </p>
-              </article>
-
-              <article className="surface-card rounded-3xl p-6">
-                <h3 className="text-lg font-bold text-(--color-text-main) mb-2">
-                  How does learning work?
-                </h3>
-                <p className="text-sm leading-relaxed text-(--color-text-muted)">
-                  Visitors can filter sample tracks by category and level, save items to local
-                  storage and open a detail modal with module counts and a demo request form.
-                </p>
-              </article>
             </div>
           </div>
         </section>
 
         <section id="catalog" className="section-block bg-white border-b border-(--color-border)">
           <div className="page-container">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div className="mb-6 flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-(--color-text-main) mb-1.5">
-                  Course catalogue
+                  <span className="marker-underline">All courses</span>
                 </h2>
                 <p className="text-sm sm:text-base text-(--color-text-muted)">
-                  Sample course cards with module counts, format tags, KZT pricing and filters.
+                  Click any card to open full course details, or save it to your list.
                 </p>
               </div>
+              <DoodleStar className="hidden sm:block doodle-float h-8 w-8 shrink-0 text-(--color-primary)" />
             </div>
 
             <FilterBar
@@ -339,34 +221,40 @@ export default function HomePage() {
                   No matching courses found
                 </p>
                 <p className="text-sm text-(--color-text-muted) max-w-md mx-auto mb-5">
-                  Your current search text or category/level filter returned zero tracks. Reset
-                  filters to view all 10 sample courses.
+                  Nothing matched that search or filter combination. Reset filters to see all 10
+                  courses.
                 </p>
                 <button
                   type="button"
                   onClick={handleResetFilters}
                   className="rounded-xl bg-(--color-primary) px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-(--color-primary-hover) active:scale-[0.98]"
                 >
-                  Reset all filters
+                  Reset filters
                 </button>
               </div>
             )}
           </div>
         </section>
 
-        <section id="favorites" className="section-block border-b border-(--color-border) bg-(--color-bg-page)">
+        <section
+          id="favorites"
+          className="section-block border-b border-(--color-border) bg-dot-paper"
+        >
           <div className="page-container">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-(--color-text-main) mb-1">
-                  Saved courses
-                </h2>
-                <p className="text-sm text-(--color-text-muted)">
-                  Persisted locally in your browser so your selection stays after refresh.
-                </p>
+              <div className="flex items-center gap-2.5">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-(--color-text-main) mb-1">
+                    Saved courses
+                  </h2>
+                  <p className="text-sm text-(--color-text-muted)">
+                    Saved right in your browser so your list stays after refresh.
+                  </p>
+                </div>
               </div>
-              <span className="rounded-full bg-(--color-accent-soft) px-3.5 py-1 text-xs font-bold text-(--color-primary)">
-                {savedCourses.length} saved
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-(--color-border) bg-white px-3.5 py-1 text-xs font-bold text-(--color-primary)">
+                <span aria-hidden="true">✦</span>
+                <span>{savedCourses.length} saved</span>
               </span>
             </div>
 
@@ -383,7 +271,8 @@ export default function HomePage() {
                 ))}
               </div>
             ) : (
-              <div className="surface-card rounded-3xl p-8 sm:p-10 text-center">
+              <div className="surface-card relative rounded-3xl p-8 sm:p-10 text-center">
+                <DoodleSpark className="doodle-float absolute top-5 right-6 h-5 w-5 text-(--color-primary)" />
                 <div
                   aria-hidden="true"
                   className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-(--color-accent-soft) text-xl font-bold text-(--color-primary)"
@@ -391,98 +280,106 @@ export default function HomePage() {
                   ♡
                 </div>
                 <h3 className="text-lg font-bold text-(--color-text-main) mb-1.5">
-                  Your saved list is empty
+                  No saved courses yet
                 </h3>
                 <p className="text-sm text-(--color-text-muted) max-w-md mx-auto mb-5">
-                  Save any course card with the heart icon to compare its duration, modules and
-                  sample price here.
+                  Tap the heart on any course card to keep it here for later.
                 </p>
                 <a
                   href="#catalog"
                   className="inline-flex items-center justify-center rounded-xl bg-(--color-primary) px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-(--color-primary-hover)"
                 >
-                  Go to catalogue
+                  Browse courses
                 </a>
               </div>
             )}
           </div>
         </section>
 
-        <section id="benefits" className="section-block bg-white border-b border-(--color-border)">
+        <section id="about" className="section-block bg-white border-b border-(--color-border)">
           <div className="page-container">
-            <div className="text-center max-w-2xl mx-auto mb-10">
+            <div className="max-w-2xl mb-8">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-(--color-text-main) mb-2">
-                Platform benefits
+                About Kopylova Course
               </h2>
               <p className="text-sm sm:text-base text-(--color-text-muted)">
-                Key strengths of the catalogue structure and sample learning tracks.
+                A student web design and frontend catalogue built around clear interfaces and
+                hands-on skills.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              <article className="surface-card rounded-3xl p-6">
-                <span className="inline-block rounded-lg bg-(--color-tone-mint) px-2.5 py-1 text-xs font-bold text-(--color-text-main) mb-3">
-                  01
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              <article className="surface-card rounded-3xl p-6 transition-transform duration-200 hover:-rotate-1">
+                <span className="inline-block rounded-full bg-(--color-tone-mint) px-3 py-1 text-xs font-bold text-(--color-text-main) mb-3">
+                  ✦ 01
                 </span>
-                <h3 className="text-base font-bold text-(--color-text-main) mb-2">
-                  Practical learning
+                <h3 className="text-lg font-bold text-(--color-text-main) mb-2">
+                  What is Kopylova Course?
                 </h3>
                 <p className="text-sm leading-relaxed text-(--color-text-muted)">
-                  Tracks highlight hands-on exercises, layout blocks and interactive UI examples
-                  rather than theory alone.
+                  A collection of 10 structured tracks covering web design, frontend engineering,
+                  UI/UX and practical AI workflows with transparent durations, modules and prices in
+                  tenge.
                 </p>
               </article>
 
-              <article className="surface-card rounded-3xl p-6">
-                <span className="inline-block rounded-lg bg-(--color-tone-sand) px-2.5 py-1 text-xs font-bold text-(--color-text-main) mb-3">
-                  02
+              <article className="surface-card rounded-3xl p-6 transition-transform duration-200 hover:rotate-1">
+                <span className="inline-block rounded-full bg-(--color-tone-sand) px-3 py-1 text-xs font-bold text-(--color-text-main) mb-3">
+                  ✦ 02
                 </span>
-                <h3 className="text-base font-bold text-(--color-text-main) mb-2">
-                  Flexible learning paths
+                <h3 className="text-lg font-bold text-(--color-text-main) mb-2">
+                  Who are our courses for?
                 </h3>
                 <p className="text-sm leading-relaxed text-(--color-text-muted)">
-                  Combine category filters, difficulty levels and keyword search to explore topics in
-                  the order that fits you.
+                  Built for beginners learning how pages, grids and components fit together, as well
+                  as learners leveling up in React, TypeScript and interface polish.
                 </p>
               </article>
 
-              <article className="surface-card rounded-3xl p-6">
-                <span className="inline-block rounded-lg bg-(--color-tone-sky) px-2.5 py-1 text-xs font-bold text-(--color-text-main) mb-3">
-                  03
+              <article className="surface-card rounded-3xl p-6 transition-transform duration-200 hover:-rotate-1">
+                <span className="inline-block rounded-full bg-(--color-tone-sky) px-3 py-1 text-xs font-bold text-(--color-text-main) mb-3">
+                  ✦ 03
                 </span>
-                <h3 className="text-base font-bold text-(--color-text-main) mb-2">
-                  Portfolio-oriented projects
+                <h3 className="text-lg font-bold text-(--color-text-main) mb-2">
+                  How does learning work?
                 </h3>
                 <p className="text-sm leading-relaxed text-(--color-text-muted)">
-                  Sample course briefs center on tangible deliverables such as landing grids, UI
-                  kits and React interfaces.
-                </p>
-              </article>
-
-              <article className="surface-card rounded-3xl p-6">
-                <span className="inline-block rounded-lg bg-(--color-accent-soft) px-2.5 py-1 text-xs font-bold text-(--color-primary) mb-3">
-                  04
-                </span>
-                <h3 className="text-base font-bold text-(--color-text-main) mb-2">
-                  Beginner-friendly programs
-                </h3>
-                <p className="text-sm leading-relaxed text-(--color-text-muted)">
-                  Clear labels mark beginner tracks so newcomers can start with core layout and
-                  styling fundamentals.
+                  Browse by topic or skill level, save favorite tracks, open any card for full
+                  details and request a syllabus overview in a couple of clicks.
                 </p>
               </article>
             </div>
           </div>
         </section>
 
-        <section id="faq" className="section-block bg-(--color-bg-page)">
+        <section
+          id="benefits"
+          className="section-block bg-dot-paper border-b border-(--color-border)"
+        >
+          <div className="page-container">
+            <div className="relative text-center max-w-2xl mx-auto mb-8">
+              <DoodleStar className="hidden sm:block doodle-float-delayed absolute -top-2 left-8 h-7 w-7 text-[#1b1d21]" />
+              <DoodleSpark className="hidden sm:block doodle-float absolute top-1 right-10 h-5 w-5 text-(--color-primary)" />
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-(--color-text-main) mb-2">
+                Benefits
+              </h2>
+              <p className="text-sm sm:text-base text-(--color-text-muted)">
+                Swipe or use the arrows to flip through the main highlights.
+              </p>
+            </div>
+
+            <BenefitsSwipe />
+          </div>
+        </section>
+
+        <section id="faq" className="section-block bg-white">
           <div className="page-container">
             <div className="text-center max-w-xl mx-auto mb-8">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-(--color-text-main) mb-2">
-                Frequently asked questions
+                Asked questions
               </h2>
               <p className="text-sm sm:text-base text-(--color-text-muted)">
-                Details on the demo catalogue, saved items and request form.
+                Open any question you need — each item toggles independently.
               </p>
             </div>
             <FaqAccordion items={FAQ_ITEMS} />
@@ -490,14 +387,23 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="border-t border-(--color-border) bg-white py-7">
+      <footer className="border-t border-(--color-border) bg-(--color-bg-page) py-7">
         <div className="page-container flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-(--color-text-muted)">
           <p>
             2026 <strong className="font-semibold text-(--color-text-main)">Kopylova Course</strong>{" "}
-            · Viktoriya Kopylova · Sample catalogue data
+            · Viktoriya Kopylova ✦
           </p>
           <div className="flex flex-wrap items-center gap-5">
-            <a href="#about" className="hover:text-(--color-text-main)">
+            <a
+              href="#catalog"
+              className="transition-colors hover:text-(--color-primary)"
+            >
+              Courses
+            </a>
+            <a
+              href="#about"
+              className="transition-colors hover:text-(--color-primary)"
+            >
               About
             </a>
             <a
@@ -506,14 +412,18 @@ export default function HomePage() {
               rel="noreferrer"
               className="font-semibold text-(--color-primary) underline hover:text-(--color-primary-hover)"
             >
-              GitHub Repository
+              GitHub
             </a>
-            <a href="#top" className="hover:text-(--color-text-main)">
-              Back to top ↑
+            <a
+              href="#top"
+              className="transition-colors hover:text-(--color-primary)"
+            >
+              Top ↑
             </a>
           </div>
         </div>
       </footer>
+
       <CourseModal
         course={activeCourse}
         isFavorite={activeCourse ? favoriteIds.includes(activeCourse.id) : false}
