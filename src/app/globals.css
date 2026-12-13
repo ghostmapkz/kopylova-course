@@ -1,41 +1,27 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #315ef7;
-  --color-primary-hover: #2149d6;
-  --color-secondary: #0f172a;
-  --color-accent-soft: #e8eeff;
-  --color-bg-page: #f7f8fa;
+  --color-primary: #d95d24;
+  --color-primary-hover: #b84916;
+  --color-secondary: #1b1d21;
+  --color-accent-soft: #fdeee7;
+  --color-bg-page: #faf8f4;
   --color-bg-surface: #ffffff;
-  --color-bg-subtle: #f1f3f7;
-  --color-text-main: #151923;
-  --color-text-muted: #697386;
-  --color-border: #e5e7eb;
-  --color-tone-mint: #dff2b8;
-  --color-tone-sand: #efeae2;
-  --color-tone-sky: #dbeafe;
+  --color-bg-subtle: #f2efe9;
+  --color-text-main: #1b1d21;
+  --color-text-muted: #5c6270;
+  --color-border: #e3dfd7;
+  --color-tone-mint: #e6f2d0;
+  --color-tone-sand: #f3ece1;
+  --color-tone-sky: #dcebfa;
 }
 
 :root {
-  --color-primary: #315ef7;
-  --color-primary-hover: #2149d6;
-  --color-secondary: #0f172a;
-  --color-accent-soft: #e8eeff;
-  --color-bg-page: #f7f8fa;
-  --color-bg-surface: #ffffff;
-  --color-bg-subtle: #f1f3f7;
-  --color-text-main: #151923;
-  --color-text-muted: #697386;
-  --color-border: #e5e7eb;
-  --tone-mint: #dff2b8;
-  --tone-sand: #efeae2;
-  --tone-sky: #dbeafe;
-  --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-xl: 28px;
-  --shadow-card: 0 10px 28px -12px rgba(21, 25, 35, 0.08);
-  --shadow-elevated: 0 22px 48px -16px rgba(21, 25, 35, 0.18);
+  --shadow-card: 0 8px 24px -10px rgba(27, 29, 33, 0.08);
+  --shadow-elevated: 0 24px 50px -16px rgba(27, 29, 33, 0.2);
   --space-section: 64px;
   --space-container: 16px;
 }
@@ -59,6 +45,16 @@
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes doodleFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(6deg);
   }
 }
 
@@ -103,8 +99,41 @@ img {
   box-shadow: var(--shadow-card);
 }
 
+.bg-dot-paper {
+  background-color: var(--color-bg-page);
+  background-image: radial-gradient(#d7d1c5 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.marker-underline {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.marker-underline::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: 3px;
+  height: 11px;
+  background-color: #f9d59b;
+  border-radius: 6px;
+  transform: rotate(-1deg);
+  z-index: -1;
+}
+
+.doodle-float {
+  animation: doodleFloat 4.5s ease-in-out infinite;
+}
+
+.doodle-float-delayed {
+  animation: doodleFloat 5.2s ease-in-out 1.2s infinite;
+}
+
 .card-enter {
-  animation: cardFadeIn 0.28s ease-out both;
+  animation: cardFadeIn 0.26s ease-out both;
 }
 
 .modal-enter {
@@ -125,7 +154,9 @@ select:focus-visible {
   }
 
   .card-enter,
-  .modal-enter {
+  .modal-enter,
+  .doodle-float,
+  .doodle-float-delayed {
     animation: none;
   }
 }
