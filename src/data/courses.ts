@@ -282,7 +282,7 @@ export const BENEFIT_SLIDES: BenefitSlide[] = [
     tag: "03 · Portfolio",
     title: "Portfolio-oriented projects",
     description:
-      "Finish with concrete pieces you can show — responsive grids, interactive catalogues, UI kits and clean code.",
+      "Finish with concrete pieces you can show - responsive grids, interactive catalogues, UI kits and clean code.",
     image: "/1.png",
     alt: "Illustration for portfolio projects",
     tone: "sky",
