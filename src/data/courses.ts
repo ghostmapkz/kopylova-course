@@ -310,7 +310,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 2,
     question: "How do saved courses work when I close or reload the page?",
     answer:
-      "Click the heart button on any course card or inside the course window — your saved list stays in the browser via localStorage.",
+      "Click the heart button on any course card or inside the course window - your saved list stays in the browser via localStorage.",
   },
   {
     id: 3,
